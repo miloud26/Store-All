@@ -624,11 +624,11 @@ function Form({ id }) {
                             borderRadius: "8px",
                             fontSize: "22px",
                             fontWeight: 900,
-                            lineHeight: 1.5,
+
                             boxShadow: "0 3px 7px rgba(22,128,60,0.2)",
                           }}
                         >
-                          القطعة الثالثة مجاناً 🎁
+                          توصيل مجاني للمنزل
                         </div>
 
                         <div
