@@ -72,6 +72,8 @@ function Form({ id }) {
   const [phone, setPhone] = useState("");
   const [wilaya, setWilaya] = useState("");
   const [commune, setCommune] = useState("");
+  const [address, setAddress] = useState("");
+  const [missingMsg, setMissingMsg] = useState("");
 
   const [quantity, setQuantity] = useState("1");
   const [selectedOffer /*setSelectedOffer*/] = useState("single");
@@ -110,10 +112,9 @@ function Form({ id }) {
   }, []);
 
   const wilayaInfo = useMemo(() => {
-    return wilayaCommuneInfo.map(({ id, name }) => ({
-      id,
-      name,
-    }));
+    return wilayaCommuneInfo
+      .map(({ id, name }) => ({ id, name }))
+      .sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
   }, [wilayaCommuneInfo]);
 
   const communes = useMemo(() => {
@@ -185,14 +186,17 @@ function Form({ id }) {
       return;
     }
 
-    if (!validPhone) {
-      phoneInput.current?.focus();
+    const missing = [];
+    if (!validPhone) missing.push("رقم هاتف صحيح من 10 أرقام");
+    if (!name.trim()) missing.push("الاسم الكامل");
+    if (!wilaya) missing.push("الولاية");
+    if (!commune) missing.push("البلدية");
+    if (missing.length) {
+      setMissingMsg(`أكملي أولًا: ${missing.join("، ")}`);
+      if (!validPhone) phoneInput.current?.focus();
       return;
     }
-
-    if (!name.trim() || !wilaya || !commune) {
-      return;
-    }
+    setMissingMsg("");
 
     if (!url) {
       setSubmitError("تعذر إرسال الطلب. رابط الإرسال غير متوفر.");
@@ -224,7 +228,10 @@ function Form({ id }) {
       formData.append("name", name.trim());
       formData.append("phone", normalizedPhone);
       formData.append("wilaya", wilaya);
-      formData.append("commune", commune);
+      formData.append(
+        "commune",
+        address.trim() ? `${commune} - ${address.trim()}` : commune,
+      );
 
       const orderQty = Math.max(1, Number(quantity) || 1);
 
@@ -235,10 +242,12 @@ function Form({ id }) {
           ? Number(price) * 2 * orderQty
           : Number(price) * orderQty;
 
-      const deliveryPrice =
+      const baseDelivery =
         delevery.trim() !== "" && !isNaN(Number(delevery))
           ? Number(delevery)
           : 0;
+      // Offer shown on the page: 2 pieces or more = free delivery.
+      const deliveryPrice = productQty >= 2 ? 0 : baseDelivery;
 
       formData.append("quantity", productQty.toString());
 
@@ -489,7 +498,47 @@ function Form({ id }) {
                       </option>
                     ))}
                   </select>
+
+                  <TextField
+                    fullWidth
+                    variant="outlined"
+                    placeholder="العنوان أو معلم قريب (اختياري)"
+                    value={address}
+                    disabled={isSubmitting}
+                    inputProps={{
+                      dir: "rtl",
+                      "aria-label": "العنوان أو معلم قريب (اختياري)",
+                    }}
+                    onChange={(e) => setAddress(e.target.value)}
+                    sx={{
+                      gridColumn: { xs: "auto", sm: "1 / -1" },
+                      "& .MuiOutlinedInput-root": {
+                        height: "50px",
+                        borderRadius: "3px",
+                        fontSize: "14px",
+                      },
+                      "& input::placeholder": {
+                        opacity: 1,
+                        color: "#b7b7b7",
+                      },
+                    }}
+                  />
                 </Box>
+
+                {missingMsg && (
+                  <Typography
+                    role="alert"
+                    sx={{
+                      color: "#d32f2f",
+                      fontSize: "14px",
+                      fontWeight: 700,
+                      textAlign: "right",
+                      marginTop: "10px",
+                    }}
+                  >
+                    {missingMsg}
+                  </Typography>
+                )}
 
                 {submitError && (
                   <Typography
@@ -639,7 +688,7 @@ function Form({ id }) {
                             lineHeight: 1.6,
                           }}
                         >
-                          ⏳ عرض لمدة 3 أيام فقط!
+                          عرض القطعتين: التوصيل مجاني
                         </div>
 
                         <style>
@@ -673,9 +722,14 @@ function Form({ id }) {
                       color: "#555",
                     }}
                   >
-                    <span>سعر المنتج</span>
+                    <span>
+                      سعر المنتج
+                      {+quantity > 1
+                        ? ` (${product.price} دج × ${quantity})`
+                        : ""}
+                    </span>
                     <strong style={{ color: "#222", fontWeight: 600 }}>
-                      {product.price} دج
+                      {+product.price * +quantity} دج
                     </strong>
                   </Box>
 
@@ -690,9 +744,18 @@ function Form({ id }) {
                     }}
                   >
                     <span>سعر التوصيل</span>
-                    <strong style={{ color: "#222", fontWeight: 600 }}>
-                      {+quantity === 1 ? product.delevery : 0} دج
-                    </strong>
+                    {+quantity === 1 ? (
+                      <strong style={{ color: "#222", fontWeight: 600 }}>
+                        {product.delevery} دج
+                      </strong>
+                    ) : (
+                      <strong style={{ color: "#16803c", fontWeight: 800 }}>
+                        <s style={{ color: "#9c9187", fontWeight: 600 }}>
+                          {product.delevery} دج
+                        </s>{" "}
+                        مجاني
+                      </strong>
+                    )}
                   </Box>
 
                   <Box
@@ -707,7 +770,7 @@ function Form({ id }) {
                       fontWeight: 700,
                     }}
                   >
-                    <span>المجموع</span>
+                    <span>المجموع عند الاستلام</span>
                     <strong style={{ fontSize: "21px", fontWeight: 800 }}>
                       {+quantity === 1
                         ? +product.price + +product.delevery
@@ -786,12 +849,13 @@ function Form({ id }) {
                   </Box>
 
                   <Button
-                    disabled={!isFormValid || orderCooldown || isSubmitting}
+                    disabled={orderCooldown || isSubmitting}
                     variant="contained"
                     type="submit"
                     sx={{
                       flex: 1,
                       minWidth: 0,
+                      opacity: isFormValid ? 1 : 0.75,
                       minHeight: "47px",
                       margin: 0,
                       color: "#fff",
@@ -817,6 +881,18 @@ function Form({ id }) {
                     {isSubmitting ? "جاري إرسال الطلب..." : "إضغط هنا للطلب"}
                   </Button>
                 </Box>
+                <Typography
+                  sx={{
+                    textAlign: "center",
+                    fontSize: "13.5px",
+                    fontWeight: 700,
+                    color: "#16803c",
+                    marginTop: "12px",
+                    lineHeight: 1.8,
+                  }}
+                >
+                  الدفع عند الاستلام • الاستبدال في حال وجود عيب في المنتج
+                </Typography>
               </form>
             </Box>
           )}
