@@ -72,7 +72,6 @@ function Form({ id }) {
   const [phone, setPhone] = useState("");
   const [wilaya, setWilaya] = useState("");
   const [commune, setCommune] = useState("");
-  const [address, setAddress] = useState("");
   const [missingMsg, setMissingMsg] = useState("");
 
   const [quantity, setQuantity] = useState("1");
@@ -228,10 +227,7 @@ function Form({ id }) {
       formData.append("name", name.trim());
       formData.append("phone", normalizedPhone);
       formData.append("wilaya", wilaya);
-      formData.append(
-        "commune",
-        address.trim() ? `${commune} - ${address.trim()}` : commune,
-      );
+      formData.append("commune", commune);
 
       const orderQty = Math.max(1, Number(quantity) || 1);
 
@@ -499,30 +495,6 @@ function Form({ id }) {
                     ))}
                   </select>
 
-                  <TextField
-                    fullWidth
-                    variant="outlined"
-                    placeholder="العنوان أو معلم قريب (اختياري)"
-                    value={address}
-                    disabled={isSubmitting}
-                    inputProps={{
-                      dir: "rtl",
-                      "aria-label": "العنوان أو معلم قريب (اختياري)",
-                    }}
-                    onChange={(e) => setAddress(e.target.value)}
-                    sx={{
-                      gridColumn: { xs: "auto", sm: "1 / -1" },
-                      "& .MuiOutlinedInput-root": {
-                        height: "50px",
-                        borderRadius: "3px",
-                        fontSize: "14px",
-                      },
-                      "& input::placeholder": {
-                        opacity: 1,
-                        color: "#b7b7b7",
-                      },
-                    }}
-                  />
                 </Box>
 
                 {missingMsg && (
