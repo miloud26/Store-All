@@ -40,7 +40,7 @@ const FAQ = [
   },
   {
     q: "إلى أين يصل التوصيل؟",
-    a: "التوصيل متوفر إلى 46 ولاية، واختاري ولايتك وبلديتك في النموذج. إن لم تجدي ولايتك في القائمة فهي غير مخدومة حاليًا.",
+    a: "التوصيل متوفر إلى 69 ولاية، واختاري ولايتك وبلديتك في النموذج.",
   },
 ];
 
@@ -148,7 +148,7 @@ export default function Page01() {
   return (
     <Box className="store kw" dir="rtl">
       <Box className="topbar kw-topbar">
-        الدفع عند الاستلام • توصيل إلى 46 ولاية • قطعتان = توصيل مجاني
+        الدفع عند الاستلام • توصيل إلى 69 ولاية • قطعتان = توصيل مجاني
       </Box>
 
       {/* HERO: result first, price in full, one action */}
@@ -196,7 +196,7 @@ export default function Page01() {
           </Button>
           <Box className="kw-chips">
             <span>✓ الدفع عند الاستلام</span>
-            <span>✓ توصيل 46 ولاية</span>
+            <span>✓ توصيل 69 ولاية</span>
             <span>✓ تأكيد بالهاتف قبل الإرسال</span>
           </Box>
         </Box>
