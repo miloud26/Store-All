@@ -110,22 +110,14 @@ function Form({ id }) {
     };
   }, []);
 
-  // 69 wilayas only for the meatball product (l-4 / l-4tiktok); every other
-  // product keeps the previous 46-wilaya list unchanged.
-  const visibleWilayas = useMemo(() => {
-    if (id === "l-4" || id === "l-4tiktok") return wilayaCommuneInfo;
-    const hidden = new Set([1, 8, 11, 33, 37, 49, 50, 52, 53, 54, 56, 58]);
-    return wilayaCommuneInfo.filter((item) => !hidden.has(Number(item.id)) && Number(item.id) < 59);
-  }, [wilayaCommuneInfo, id]);
-
   const wilayaInfo = useMemo(() => {
-    return visibleWilayas
+    return wilayaCommuneInfo
       .map(({ id, name }) => ({ id, name }))
       .sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0));
-  }, [visibleWilayas]);
+  }, [wilayaCommuneInfo]);
 
   const communes = useMemo(() => {
-    const selectedWilaya = visibleWilayas.find(
+    const selectedWilaya = wilayaCommuneInfo.find(
       (item) => item.name.split(" - ")[0].trim() === wilaya,
     );
 
@@ -135,7 +127,7 @@ function Form({ id }) {
       .filter((key) => /^com\d+$/.test(key))
       .map((key) => selectedWilaya[key])
       .filter(Boolean);
-  }, [visibleWilayas, wilaya]);
+  }, [wilayaCommuneInfo, wilaya]);
 
   const normalizedPhone = phone.replace(/\s+/g, "");
   const validPhone = /^0[5-7]\d{8}$/.test(normalizedPhone);

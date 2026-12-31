@@ -4,7 +4,7 @@ export const wilayaCommuneInfo = [
     name: "",
     com: "",
   },
-  {
+  /*{
     id: 1,
     name: "Adrar - أدرار",
     com1: "Adrar - أدرار",
@@ -22,7 +22,7 @@ export const wilayaCommuneInfo = [
     com13: "Tit - تيت",
     com14: "Tsabit - تسابيت",
     com15: "Zaouiet Kounta - زاوية كنتة",
-  },
+  },*/
   {
     id: 2,
     name: "Chlef - الشلف",
@@ -278,7 +278,7 @@ export const wilayaCommuneInfo = [
     com26: "Tolga - طولقة",
     com27: "Zeribet El Oued - زريبة الوادي",
   },
-  {
+  /*{
     id: 8,
     name: "Bechar - بشار",
     com1: "Abadla - العبادلة",
@@ -292,7 +292,7 @@ export const wilayaCommuneInfo = [
     com9: "Meridja - المريجة",
     com10: "Mogheul - موغل",
     com11: "Taghit - تاغيت",
-  },
+  },*/
   {
     id: 9,
     name: "Blida - البليدة",
@@ -371,7 +371,7 @@ export const wilayaCommuneInfo = [
     com44: "Taourirt - تاوريرت",
     com45: "Z'barbar - زبربر",
   },
-  {
+  /*{
     id: 11,
     name: "Tamanrasset - تمنراست",
     com1: "Abalessa - أبلسة",
@@ -379,7 +379,7 @@ export const wilayaCommuneInfo = [
     com3: "Idles - إدلس",
     com4: "Tamanrasset - تمنراست",
     com5: "Tazrouk - تاظروك",
-  },
+  },*/
 
   {
     id: 12,
@@ -1247,14 +1247,14 @@ export const wilayaCommuneInfo = [
     com21: "Stitten - ستيتن",
     com22: "Tousmouline - توسْمُولين",
   },
-  {
+  /*{
     id: 33,
     name: "Illizi - إليزي",
     com1: "Debdeb - الدبداب",
     com2: "Illizi - إليزي",
     com3: "In Amenas - إن أمناس",
     com4: "Bordj Omar Driss - برج عمر إدريس",
-  },
+  },*/
   {
     id: 34,
     name: "Bordj Bou Arreridj - برج بوعريريج",
@@ -1357,12 +1357,12 @@ export const wilayaCommuneInfo = [
     com23: "Zerizer - زريزر",
     com24: "Zitouna - الزيتونة",
   },
-  {
+  /*{
     id: 37,
     name: "Tindouf - تندوف",
     com1: "Oum El Assel - أم العسل",
     com2: "Tindouf - تندوف",
-  },
+  },*/
   {
     id: 38,
     name: "Tissemsilt - تيسمسيلت",
@@ -1682,7 +1682,7 @@ export const wilayaCommuneInfo = [
     com37: "Yellel - يلل",
     com38: "Zemmoura - زمورة",
   },
-  {
+  /*{
     id: 49,
     name: "Timimoun - تيميمون",
     com1: "Aougrout - أوقروت",
@@ -1701,7 +1701,7 @@ export const wilayaCommuneInfo = [
     name: "Bordj Badji Mokhtar - برج باجي مختار",
     com1: "Bordj Badji Mokhtar - برج باجي مختار",
     com2: "Timiaouine - تيمياوين",
-  },
+  },*/
   {
     id: 51,
     name: "Ouled Djellal - أولاد جلال",
@@ -1712,7 +1712,7 @@ export const wilayaCommuneInfo = [
     com5: "Ras El Miad - رأس الميعاد",
     com7: "Sidi Khaled - سيدي خالد",
   },
-  {
+  /*{
     id: 52,
     name: "Beni Abbes - بني عباس",
     com1: "Beni Abbes - بني عباس",
@@ -1738,7 +1738,7 @@ export const wilayaCommuneInfo = [
     name: "In Guezzam - عين قزام",
     com1: "In Guezzam - عين قزام",
     com2: "Tin Zouatine - تين زواتين",
-  },
+  },*/
   {
     id: 55,
     name: "Touggourt - تقرت",
@@ -1756,12 +1756,12 @@ export const wilayaCommuneInfo = [
     com12: "Touggourt - تقرت",
     com13: "Zaouia El Abidia - الزاوية العابدية",
   },
-  {
+  /*{
     id: 56,
     name: "Djanet - جانت",
     com1: "Djanet - جانت",
     com2: "Bordj El Haouasse - برج الحواس",
-  },
+  },*/
   {
     id: 57,
     name: "El M'ghair - المغير",
@@ -1774,163 +1774,11 @@ export const wilayaCommuneInfo = [
     com7: "Still - سطيل",
     com8: "Tenedla - تندلة",
   },
-  {
+  /*{
     id: 58,
     name: "El Meniaa - المنيعة",
     com1: "El Meniaa - المنيعة",
     com2: "Hassi Fehal - حاسي الفحل",
     com3: "Hassi Gara - حاسي القارة",
-  },
-  {
-    id: 59,
-    name: "Aflou - أفلو",
-    com1: "آفلو",
-    com2: "قلتة سيدي سعد",
-    com3: "عين سيدي علي",
-    com4: "البيضاء",
-    com5: "بريدة",
-    com6: "الغيشة",
-    com7: "الحاج المشري",
-    com8: "سبقاق",
-    com9: "تاويالة",
-    com10: "وادي مرة",
-    com11: "وادي مزي",
-    com12: "سيدي بوزيد",
-  },
-  {
-    id: 60,
-    name: "Barika - بريكة",
-    com1: "بريكة",
-    com2: "بيطام",
-    com3: "عبد القادر عزيل",
-    com4: "تيلاطو",
-    com5: "سقانة",
-    com6: "الجزار",
-    com7: "أمدوكال",
-    com8: "أولاد عمار",
-  },
-  {
-    id: 61,
-    name: "El Kantara - القنطرة",
-    com1: "القنطرة",
-    com2: "عين زعطوط",
-    com3: "البرانيس",
-    com4: "الوطاية",
-    com5: "جمورة",
-  },
-  {
-    id: 62,
-    name: "Bir El Ater - بئر العاتر",
-    com1: "بئر العاتر",
-    com2: "نقرين",
-    com3: "العقلة المالحة",
-    com4: "فركان",
-  },
-  {
-    id: 63,
-    name: "El Aricha - العريشة",
-    com1: "العريشة",
-    com2: "القور",
-    com3: "سيدي الجيلالي",
-    com4: "البويهي",
-  },
-  {
-    id: 64,
-    name: "Ksar Chellala - قصر الشلالة",
-    com1: "قصر الشلالة",
-    com2: "زمالة الأمير عبد القادر",
-    com3: "الرشايقة",
-    com4: "حمادية",
-    com5: "سرقين",
-    com6: "بوقرة",
-  },
-  {
-    id: 65,
-    name: "Ain Ouessara - عين وسارة",
-    com1: "عين وسارة",
-    com2: "البيرين",
-    com3: "بويرة الأحدب",
-    com4: "الخميس",
-    com5: "سيدي لعجال",
-    com6: "حد الصحاري",
-    com7: "قرنيني",
-    com8: "بنهار",
-    com9: "حاسي فدول",
-    com10: "عين فقة",
-  },
-  {
-    id: 66,
-    name: "Messaad - مسعد",
-    com1: "مسعد",
-    com2: "سد رحال",
-    com3: "فيض البطمة",
-    com4: "قطارة",
-    com5: "سلمانة",
-    com6: "أم العظام",
-    com7: "دلدول",
-    com8: "عمورة",
-  },
-  {
-    id: 67,
-    name: "Ksar El Boukhari - قصر البخاري",
-    com1: "قصر البخاري",
-    com2: "أولاد معرف",
-    com3: "عين بوسيف",
-    com4: "دراق",
-    com5: "البواعيش",
-    com6: "الكاف الأخضر",
-    com7: "شلالة العذاورة",
-    com8: "أولاد هلال",
-    com9: "تافراوت",
-    com10: "بوغار",
-    com11: "سيدي دمد",
-    com12: "عزيز",
-    com13: "الشهبونية",
-    com14: "شنيقل",
-    com15: "عين القصير",
-    com16: "أم الجليل",
-    com17: "المفاتحة",
-    com18: "بوغزول",
-    com19: "العوينات",
-    com20: "أولاد عنتر",
-    com21: "السانق",
-  },
-  {
-    id: 68,
-    name: "Bou Saada - بوسعادة",
-    com1: "بوسعادة",
-    com2: "الخبانة",
-    com3: "امسيف",
-    com4: "أولاد سيدي إبراهيم",
-    com5: "سيدي عامر",
-    com6: "تامسة",
-    com7: "بن سرور",
-    com8: "أولاد سليمان",
-    com9: "الحوامد",
-    com10: "الهامل",
-    com11: "الزرزور",
-    com12: "محمد بوضياف",
-    com13: "بنزوه",
-    com14: "بئر الفضة",
-    com15: "عين فارس",
-    com16: "سيدي امحمد",
-    com17: "مناعة",
-    com18: "عين الملح",
-    com19: "امجدل",
-    com20: "سليم",
-    com21: "عين الريش",
-    com22: "ولتام",
-    com23: "جبل مساعد",
-  },
-  {
-    id: 69,
-    name: "El Abiodh Sidi Cheikh - الأبيض سيدي الشيخ",
-    com1: "الأبيض سيدي الشيخ",
-    com2: "عين العراك",
-    com3: "أربوات",
-    com4: "بوسمغون",
-    com5: "الشلالة",
-    com6: "البنود",
-    com7: "المحرة",
-  },
+  },*/
 ];
