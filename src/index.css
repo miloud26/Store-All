@@ -135,3 +135,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .kw-sticky{background:linear-gradient(135deg,#c62828,#8f1717)!important;min-height:56px!important;font-size:18px!important;font-weight:900!important;border-radius:14px!important}
 @media(min-width:761px){.kw-angles{grid-template-columns:repeat(3,1fr)}.kw-crop{height:190px}.kw-steps{grid-template-columns:repeat(3,1fr)}.kw-steps li{flex-direction:column}}
 @media(max-width:480px){.kw-compare-grid,.kw-offer-grid{grid-template-columns:1fr}.kw-crop{height:210px}.kw-hero{padding-top:18px}}
+
+/* l-4 main offer (2 pieces / 3200 / free delivery) pushed visually */
+.kw-price-card-l4{border:2px solid #16803c;background:linear-gradient(180deg,#f2faf2,#fff)}
+.kw-main-tag{display:inline-block;margin:0 0 8px;padding:5px 18px;border-radius:999px;background:#16803c;color:#fff;font-size:16px;font-weight:900}
+.kw-price-card-l4 .kw-price-row strong{font-size:clamp(3rem,12vw,4rem)}
+.kw-offer-grid-l4 .kw-card-best{order:-1;border-width:3px;box-shadow:0 18px 40px rgba(22,128,60,.22)}
+.kw-offer-grid-l4 .kw-card-best .kw-offer-price{font-size:44px}
+.kw-offer-grid-l4 .kw-card-best h3{font-size:24px}

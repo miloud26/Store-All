@@ -92,8 +92,10 @@ export const data = [
     name: "أداة كويرات اللحم",
     slug: "قطعة واحدة - الغراف فقط دون ملعقة",
     phone: "",
-    hashprice: "2200",
-    price: "1600",
+    hashprice: "",
+    price: "1900",
+    // Main offer: 2 pieces for 3200 DZD with free delivery (see orderTotals).
+    twoPrice: "3200",
     delevery: "500",
     clr: [],
     size: [],
@@ -105,9 +107,9 @@ export const data = [
     // them, so the existing behaviour is unchanged.
     category: "أدوات المطبخ",
     featured: true,
-    badge: "الأكثر طلباً",
+    badge: "",
     description:
-      "حضّري كويرات اللحم بشكل دائري ومتناسق وبحجم متقارب، مع توفير الوقت والمجهود في تحضير الكفتة والشوربة ووصفاتك المفضلة.",
+      "غراف واحد يشكّل كويرات لحم كبيرة ومتساوية للكفتة والشوربة، خاصة في تحضيرات رمضان، بلا ما توسّخي يديك. قطعة واحدة 1900 دج + 500 توصيل، وقطعتان 3200 دج والتوصيل مجاني.",
   },
   {
     id: "l-5",

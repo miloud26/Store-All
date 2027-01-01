@@ -4,6 +4,7 @@ import { Box, Typography, TextField, Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { data } from "../data.js";
 import { confirmOrder } from "../confirmedOrder.js";
+import { orderTotals } from "../productUtils.js";
 
 // Google Apps Script always answers with HTTP 200, even when the request was
 // rejected (unknown function, thrown exception, missing permission, ...).
@@ -74,7 +75,7 @@ function Form({ id }) {
   const [commune, setCommune] = useState("");
   const [missingMsg, setMissingMsg] = useState("");
 
-  const [quantity, setQuantity] = useState("1");
+  const [quantity, setQuantity] = useState(id === "l-4" ? "2" : "1");
   const [selectedOffer /*setSelectedOffer*/] = useState("single");
 
   const fakeBtn = false;
@@ -90,7 +91,9 @@ function Form({ id }) {
 
   const product = data.find((item) => item.id === id) || data[0] || {};
 
-  const { price, delevery, url, name: title } = product;
+  const totals = orderTotals(product, quantity);
+
+  const { url, name: title } = product;
 
   useEffect(() => {
     let active = true;
@@ -233,17 +236,13 @@ function Form({ id }) {
 
       const productQty = selectedOffer === "bundle" ? orderQty * 3 : orderQty;
 
-      const productsPrice =
-        selectedOffer === "bundle"
-          ? Number(price) * 2 * orderQty
-          : Number(price) * orderQty;
-
-      const baseDelivery =
-        delevery.trim() !== "" && !isNaN(Number(delevery))
-          ? Number(delevery)
-          : 0;
-      // Offer shown on the page: 2 pieces or more = free delivery.
-      const deliveryPrice = productQty >= 2 ? 0 : baseDelivery;
+      // Same math as the totals displayed below and on the product page:
+      // l-4 = 1900 + 500 delivery for 1 piece (2400), 3200 with free
+      // delivery for 2 pieces; other products keep price x qty.
+      const { productsPrice, deliveryPrice } = orderTotals(
+        product,
+        productQty,
+      );
 
       formData.append("quantity", productQty.toString());
 
@@ -632,7 +631,9 @@ function Form({ id }) {
                             lineHeight: 1.7,
                           }}
                         >
-                          اطلب قطعتين واحصل على
+                          {id === "l-4"
+                            ? "قطعتان بـ 3200 دج فقط"
+                            : "اطلب قطعتين واحصل على"}
                         </div>
 
                         <div
@@ -660,7 +661,9 @@ function Form({ id }) {
                             lineHeight: 1.6,
                           }}
                         >
-                          عرض القطعتين: التوصيل مجاني
+                          {id === "l-4"
+                            ? "المجموع عند الاستلام: 3200 دج • قطعة واحدة: 2400 دج مع التوصيل"
+                            : "عرض القطعتين: التوصيل مجاني"}
                         </div>
 
                         <style>
@@ -696,12 +699,14 @@ function Form({ id }) {
                   >
                     <span>
                       سعر المنتج
-                      {+quantity > 1
-                        ? ` (${product.price} دج × ${quantity})`
-                        : ""}
+                      {product.twoPrice && +quantity >= 2
+                        ? " (عرض القطعتين)"
+                        : +quantity > 1
+                          ? ` (${product.price} دج × ${quantity})`
+                          : ""}
                     </span>
                     <strong style={{ color: "#222", fontWeight: 600 }}>
-                      {+product.price * +quantity} دج
+                      {totals.productsPrice} دج
                     </strong>
                   </Box>
 
@@ -744,10 +749,7 @@ function Form({ id }) {
                   >
                     <span>المجموع عند الاستلام</span>
                     <strong style={{ fontSize: "21px", fontWeight: 800 }}>
-                      {+quantity === 1
-                        ? +product.price + +product.delevery
-                        : +product.price * +quantity}{" "}
-                      دج
+                      {totals.total} دج
                     </strong>
                   </Box>
                 </Box>

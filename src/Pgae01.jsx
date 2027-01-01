@@ -3,6 +3,7 @@ import { ShoppingCart } from "@mui/icons-material";
 import { useParams } from "react-router-dom";
 import Form from "./components/Form";
 import { data } from "./data";
+import { orderTotals } from "./productUtils";
 import { useEffect, useState } from "react";
 
 const MEATBALL_IDS = ["l-4", "l-4tiktok"];
@@ -22,6 +23,24 @@ const ANGLES = [
     title: "سرعة في التحضير",
     text: "اغرفي، سوّي، أفرغي… وكرّري. كمية كاملة للكفتة أو الشوربة في وقت أقصر وبمجهود أقل.",
     crop: "kw-crop-bowl",
+  },
+];
+
+const ANGLES_L4 = [
+  {
+    title: "تحضيرات رمضان بلا تعب",
+    text: "الشوربة والكفتة يتكرران كل يوم في رمضان. حضّري كمية كاملة من الكويرات مرة واحدة، ووفّري وقتك لباقي الطاولة.",
+    crop: "kw-crop-bowl",
+  },
+  {
+    title: "كويرة كبيرة وواضحة",
+    text: "كل كويرة تخرج بحجم الغراف، مدوّرة ومتقاربة، تنضج بالتساوي وتبان في الصحن كما تحبينها.",
+    crop: "kw-crop-result",
+  },
+  {
+    title: "يداك تبقيان نظيفتين",
+    text: "تشكّلين اللحم المفروم بالغراف مباشرة، بلا عجن باليد وبلا التصاق وبلا غسل متكرر بين كل كويرة وأخرى.",
+    crop: "kw-crop-hand",
   },
 ];
 
@@ -66,8 +85,14 @@ export default function Page01() {
 
   const price = Number(product.price);
   const delivery = Number(product.delevery || 0);
-  const totalOne = price + delivery;
-  const totalTwo = price * 2;
+  const isL4 = product.id === "l-4";
+  // Same math as the form and the sheet: l-4 = 2400 for 1 piece,
+  // 3200 with free delivery for 2 pieces.
+  const totalOne = orderTotals(product, 1).total;
+  const totalTwo = orderTotals(product, 2).total;
+  const separateTwo = price * 2 + delivery;
+  const saveTwo = separateTwo - totalTwo;
+  const secondAdds = totalTwo - totalOne;
 
   if (!isMeatball) {
     return (
@@ -148,19 +173,26 @@ export default function Page01() {
   return (
     <Box className="store kw" dir="rtl">
       <Box className="topbar kw-topbar">
-        الدفع عند الاستلام • توصيل إلى 69 ولاية • قطعتان = توصيل مجاني
+        {isL4
+          ? `قطعتان ${totalTwo} دج والتوصيل مجاني • الدفع عند الاستلام • توصيل إلى 69 ولاية`
+          : "الدفع عند الاستلام • توصيل إلى 69 ولاية • قطعتان = توصيل مجاني"}
       </Box>
 
       {/* HERO: result first, price in full, one action */}
       <header className="kw-hero">
-        <p className="kw-eyebrow">أداة كويرات اللحم</p>
+        <p className="kw-eyebrow">
+          {isL4 ? "قبل رمضان… حضّري مطبخك" : "أداة كويرات اللحم"}
+        </p>
         <h1>
-          كويرات لحم متساوية ومدوّرة…
+          {isL4
+            ? "كويرات لحم كبيرة ومتساوية لطاولة رمضان…"
+            : "كويرات لحم متساوية ومدوّرة…"}
           <span>بلا ما توسّخي يديك</span>
         </h1>
         <p className="kw-sub">
-          غراف واحد يشكّل اللحم المفروم بسرعة وبحجم متقارب، للكفتة والشوربة
-          ووصفات العائلة، ونتيجة مرتبة في الصحن من أول مرة.
+          {isL4
+            ? "غراف واحد يشكّل اللحم المفروم بسرعة وبحجم متقارب، للشوربة والكفتة ووصفات العائلة كل يوم، ونتيجة مرتبة في الصحن من أول مرة."
+            : "غراف واحد يشكّل اللحم المفروم بسرعة وبحجم متقارب، للكفتة والشوربة ووصفات العائلة، ونتيجة مرتبة في الصحن من أول مرة."}
         </p>
 
         <Box className="kw-hero-img">
@@ -176,23 +208,48 @@ export default function Page01() {
           <Box className="kw-single">قطعة واحدة: الغراف فقط، دون ملعقة</Box>
         </Box>
 
-        <Box className="kw-price-card">
-          <Box className="kw-price-row">
-            <span className="old">{product.hashprice} دج</span>
-            <strong>
-              {price} <small>دج</small>
-            </strong>
-          </Box>
-          <p className="kw-total">
-            قطعة واحدة: {price} + {delivery} توصيل ={" "}
-            <strong>{totalOne} دج</strong> تدفعينها عند الاستلام
-          </p>
-          <p className="kw-offer-line">
-            قطعتان: {price} × 2 = <strong>{totalTwo} دج</strong> والتوصيل{" "}
-            <s>{delivery} دج</s> <em>مجاني</em>
-          </p>
+        <Box className={`kw-price-card ${isL4 ? "kw-price-card-l4" : ""}`}>
+          {isL4 ? (
+            <>
+              <p className="kw-main-tag">عرض القطعتين — التوصيل مجاني</p>
+              <Box className="kw-price-row">
+                <strong>
+                  {totalTwo} <small>دج</small>
+                </strong>
+              </Box>
+              <p className="kw-total">
+                قطعتان بـ <strong>{totalTwo} دج</strong> فقط، والتوصيل{" "}
+                <s>{delivery} دج</s> <em>مجاني</em> — المجموع عند الاستلام{" "}
+                <strong>{totalTwo} دج</strong>
+              </p>
+              <p className="kw-offer-line">
+                قطعة واحدة: {price} + {delivery} توصيل = {totalOne} دج،
+                يعني الثانية تزيدك <strong>{secondAdds} دج فقط</strong>{" "}
+                وتوفّرين {saveTwo} دج
+              </p>
+            </>
+          ) : (
+            <>
+              <Box className="kw-price-row">
+                <span className="old">{product.hashprice} دج</span>
+                <strong>
+                  {price} <small>دج</small>
+                </strong>
+              </Box>
+              <p className="kw-total">
+                قطعة واحدة: {price} + {delivery} توصيل ={" "}
+                <strong>{totalOne} دج</strong> تدفعينها عند الاستلام
+              </p>
+              <p className="kw-offer-line">
+                قطعتان: {price} × 2 = <strong>{totalTwo} دج</strong>{" "}
+                والتوصيل <s>{delivery} دج</s> <em>مجاني</em>
+              </p>
+            </>
+          )}
           <Button onClick={goToForm} className="primary kw-cta">
-            اطلبي الآن • الدفع عند الاستلام
+            {isL4
+              ? `اطلبي قطعتين بـ ${totalTwo} دج • الدفع عند الاستلام`
+              : "اطلبي الآن • الدفع عند الاستلام"}
           </Button>
           <Box className="kw-chips">
             <span>✓ الدفع عند الاستلام</span>
@@ -204,22 +261,49 @@ export default function Page01() {
 
       {/* PAIN -> SOLUTION */}
       <section className="kw-section kw-compare">
-        <h2>تعبتِ من تشكيل الكويرات باليد؟</h2>
+        <h2>
+          {isL4
+            ? "الغراف ولا مكبس الكرات الصغيرة؟"
+            : "تعبتِ من تشكيل الكويرات باليد؟"}
+        </h2>
         <Box className="kw-compare-grid">
           <Box className="kw-card kw-card-bad">
-            <h3>باليد</h3>
+            <h3>{isL4 ? "المكبس" : "باليد"}</h3>
             <ul>
-              <li>أحجام مختلفة، نضج غير متساوٍ</li>
-              <li>لحم يلتصق باليدين ويتعبك</li>
-              <li>وقت طويل في كل تحضير</li>
+              {isL4 ? (
+                <>
+                  <li>
+                    كرات صغيرة جدًا، لدرجة أن بعض الناس يسألون: هذي كويرات
+                    لحم ولا أكل قطط؟
+                  </li>
+                  <li>ضغط قوي ومتعب في كل مرة</li>
+                  <li>كمية صغيرة في كل ضغطة، ووقت أطول</li>
+                </>
+              ) : (
+                <>
+                  <li>أحجام مختلفة، نضج غير متساوٍ</li>
+                  <li>لحم يلتصق باليدين ويتعبك</li>
+                  <li>وقت طويل في كل تحضير</li>
+                </>
+              )}
             </ul>
           </Box>
           <Box className="kw-card kw-card-good">
             <h3>بالغراف</h3>
             <ul>
-              <li>حجم متقارب وشكل مدوّر متناسق</li>
-              <li>يداك نظيفتان من البداية للنهاية</li>
-              <li>كمية كاملة في دقائق</li>
+              {isL4 ? (
+                <>
+                  <li>كويرة واحدة كبيرة وواضحة، تليق بالشوربة والكفتة</li>
+                  <li>اغرفي وسوّي وأفرغي، بلا ضغط وبلا تعب</li>
+                  <li>حجم متقارب، نضج متساوٍ، ويداك نظيفتان</li>
+                </>
+              ) : (
+                <>
+                  <li>حجم متقارب وشكل مدوّر متناسق</li>
+                  <li>يداك نظيفتان من البداية للنهاية</li>
+                  <li>كمية كاملة في دقائق</li>
+                </>
+              )}
             </ul>
           </Box>
         </Box>
@@ -229,7 +313,7 @@ export default function Page01() {
       <section className="kw-section">
         <h2>لماذا ستحبينها في مطبخك؟</h2>
         <Box className="kw-angles">
-          {ANGLES.map((a) => (
+          {(isL4 ? ANGLES_L4 : ANGLES).map((a) => (
             <article key={a.title} className="kw-angle">
               <Box
                 className={`kw-crop ${a.crop}`}
@@ -264,14 +348,16 @@ export default function Page01() {
           </li>
         </ol>
         <Button onClick={goToForm} className="primary kw-cta">
-          جرّبيها في مطبخك • {price} دج
+          {isL4
+            ? `جرّبيها في رمضان • قطعتان ${totalTwo} دج`
+            : `جرّبيها في مطبخك • ${price} دج`}
         </Button>
       </section>
 
       {/* OFFER */}
       <section className="kw-section kw-offer">
         <h2>اختاري عرضك</h2>
-        <Box className="kw-offer-grid">
+        <Box className={`kw-offer-grid ${isL4 ? "kw-offer-grid-l4" : ""}`}>
           <Box className="kw-card">
             <h3>قطعة واحدة</h3>
             <p className="kw-offer-price">{price} دج</p>
@@ -286,7 +372,18 @@ export default function Page01() {
             <h3>قطعتان</h3>
             <p className="kw-offer-price">{totalTwo} دج</p>
             <p>
-              {price} × 2، والتوصيل <s>{delivery} دج</s> مجاني
+              {isL4 ? (
+                <>
+                  بدل {price} × 2 + {delivery} توصيل = {separateTwo} دج
+                  <br />
+                  توفّرين <strong>{saveTwo} دج</strong>، والثانية تزيدك{" "}
+                  {secondAdds} دج فقط فوق مجموع القطعة الواحدة
+                </>
+              ) : (
+                <>
+                  {price} × 2، والتوصيل <s>{delivery} دج</s> مجاني
+                </>
+              )}
               <br />
               المجموع عند الاستلام: <strong>{totalTwo} دج</strong>
               <br />
@@ -310,7 +407,16 @@ export default function Page01() {
       {/* FAQ */}
       <section className="kw-section kw-faq">
         <h2>أسئلة قبل الطلب</h2>
-        {FAQ.map((f) => (
+        {(isL4
+          ? [
+              ...FAQ,
+              {
+                q: "ما الفرق بين الغراف والمكبس؟",
+                a: "المكبس يخرج كرات صغيرة جدًا في كل ضغطة. الغراف يشكّل كويرة واحدة كبيرة بحجم الغراف، مناسبة للشوربة والكفتة، وتتحكمين في الكمية بلا ضغط قوي.",
+              },
+            ]
+          : FAQ
+        ).map((f) => (
           <details key={f.q} className="kw-faq-item">
             <summary>{f.q}</summary>
             <p>
@@ -320,7 +426,9 @@ export default function Page01() {
           </details>
         ))}
         <Button onClick={goToForm} className="primary kw-cta">
-          اطلبي الآن • {price} دج • الدفع عند الاستلام
+          {isL4
+            ? `اطلبي قطعتين بـ ${totalTwo} دج • الدفع عند الاستلام`
+            : `اطلبي الآن • ${price} دج • الدفع عند الاستلام`}
         </Button>
       </section>
 
@@ -329,7 +437,9 @@ export default function Page01() {
         className={`mobile-cta kw-sticky ${showBtn ? "visible" : ""}`}
         startIcon={<ShoppingCart />}
       >
-        اطلبي الآن • {price} دج • الدفع عند الاستلام
+        {isL4
+          ? `قطعتان ${totalTwo} دج • توصيل مجاني • الدفع عند الاستلام`
+          : `اطلبي الآن • ${price} دج • الدفع عند الاستلام`}
       </Button>
     </Box>
   );
